@@ -1,0 +1,718 @@
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'IBM Plex Mono','Courier New',monospace;background:#0b0e11;color:#eaecef;font-size:12px;overflow-x:hidden;}
+
+/* ========== SCREENS ========== */
+.screen{display:none;width:100%;min-height:100vh;}
+.screen.active{display:flex;flex-direction:column;}
+
+/* ========== LOGIN ========== */
+#loginScreen{align-items:center;justify-content:center;background:#0b0e11;min-height:100vh;}
+.login-wrap{width:420px;max-width:96vw;}
+.login-logo{text-align:center;margin-bottom:36px;}
+.login-logo .logo-txt{font-size:32px;font-weight:700;color:#f0b90b;letter-spacing:3px;}
+.login-logo .logo-sub{font-size:11px;color:#848e9c;margin-top:4px;letter-spacing:2px;}
+.login-card{background:#161a1e;border:1px solid #2b2f36;border-radius:8px;padding:32px;}
+.login-title{font-size:18px;font-weight:700;color:#eaecef;margin-bottom:24px;}
+.login-tabs{display:flex;gap:0;margin-bottom:24px;border-bottom:1px solid #2b2f36;}
+.login-tab{padding:10px 20px;cursor:pointer;color:#848e9c;border-bottom:2px solid transparent;font-size:13px;transition:all .15s;}
+.login-tab.active{color:#f0b90b;border-bottom-color:#f0b90b;}
+.form-group{margin-bottom:16px;}
+.form-label{font-size:11px;color:#848e9c;margin-bottom:6px;display:block;}
+.form-input{width:100%;background:#0b0e11;border:1px solid #2b2f36;color:#eaecef;padding:11px 14px;border-radius:4px;font-size:13px;outline:none;font-family:inherit;transition:border .15s;}
+.form-input:focus{border-color:#f0b90b;}
+.form-input::placeholder{color:#3d4147;}
+.login-btn{width:100%;padding:13px;background:#f0b90b;border:none;color:#000;font-weight:700;border-radius:4px;font-size:14px;cursor:pointer;font-family:inherit;margin-top:8px;letter-spacing:1px;transition:opacity .15s;}
+.login-btn:hover{opacity:.9;}
+.login-divider{text-align:center;color:#848e9c;font-size:11px;margin:16px 0;position:relative;}
+.login-divider::before,.login-divider::after{content:'';position:absolute;top:50%;width:40%;height:1px;background:#2b2f36;}
+.login-divider::before{left:0;}
+.login-divider::after{right:0;}
+.login-footer{text-align:center;margin-top:20px;font-size:11px;color:#848e9c;}
+.login-footer a{color:#f0b90b;cursor:pointer;}
+.demo-hint{background:#1e2329;border:1px solid #2b2f36;border-radius:4px;padding:10px 14px;margin-top:16px;font-size:11px;color:#848e9c;text-align:center;}
+.demo-hint span{color:#f0b90b;}
+
+/* ========== TOPNAV ========== */
+.topnav{display:flex;align-items:center;gap:0;background:#161a1e;border-bottom:1px solid #2b2f36;padding:0 14px;height:48px;flex-shrink:0;}
+.logo{font-size:17px;font-weight:700;color:#f0b90b;letter-spacing:2px;margin-right:24px;}
+.nav-tabs{display:flex;gap:0;}
+.nav-tab{padding:0 14px;height:48px;display:flex;align-items:center;color:#848e9c;cursor:pointer;border-bottom:2px solid transparent;font-size:12px;transition:all .15s;}
+.nav-tab:hover{color:#eaecef;}
+.nav-tab.active{color:#f0b90b;border-bottom-color:#f0b90b;}
+.nav-right{margin-left:auto;display:flex;gap:10px;align-items:center;}
+.user-avatar{width:32px;height:32px;border-radius:50%;background:#f0b90b22;border:1px solid #f0b90b55;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#f0b90b;cursor:pointer;}
+.btn-logout{padding:5px 12px;background:transparent;border:1px solid #2b2f36;color:#848e9c;border-radius:4px;font-size:11px;cursor:pointer;font-family:inherit;transition:all .15s;}
+.btn-logout:hover{border-color:#f6465d;color:#f6465d;}
+.ticker-mini{display:flex;gap:10px;font-size:10px;color:#848e9c;}
+.tick-up{color:#0ecb81;font-weight:700;}
+.tick-dn{color:#f6465d;font-weight:700;}
+
+/* ========== DASHBOARD ========== */
+#dashScreen{background:#0b0e11;}
+.dash-content{flex:1;display:flex;overflow:hidden;}
+.market-panel{width:180px;background:#161a1e;border-right:1px solid #2b2f36;display:flex;flex-direction:column;flex-shrink:0;overflow:hidden;}
+.market-search{padding:8px;border-bottom:1px solid #2b2f36;}
+.market-search input{width:100%;background:#0b0e11;border:1px solid #2b2f36;color:#eaecef;padding:5px 8px;border-radius:3px;font-size:11px;outline:none;font-family:inherit;}
+.market-search input:focus{border-color:#f0b90b;}
+.market-list-hdr{display:flex;padding:4px 8px;color:#848e9c;font-size:9px;border-bottom:1px solid #2b2f36;}
+.market-list-hdr span:last-child{margin-left:auto;}
+.market-list{overflow-y:auto;flex:1;}
+.mkt-item{display:flex;align-items:center;padding:6px 8px;cursor:pointer;border-bottom:1px solid #1a1e25;transition:background .1s;}
+.mkt-item:hover,.mkt-item.active{background:#1e2329;}
+.mkt-item .pair{font-size:11px;font-weight:600;color:#eaecef;}
+.mkt-item .base{font-size:9px;color:#848e9c;}
+.mkt-item .pcol{margin-left:auto;text-align:right;}
+.mkt-item .pcol .pp{font-size:11px;}
+.mkt-item .pcol .ch{font-size:9px;}
+.up{color:#0ecb81;}.down{color:#f6465d;}
+.center{flex:1;display:flex;flex-direction:column;overflow:hidden;}
+.pair-header{display:flex;align-items:center;gap:20px;padding:8px 14px;background:#161a1e;border-bottom:1px solid #2b2f36;flex-shrink:0;flex-wrap:wrap;}
+.pair-coins{font-size:16px;font-weight:700;}
+.pair-full{font-size:9px;color:#848e9c;}
+.stat-block{display:flex;flex-direction:column;}
+.stat-label{font-size:9px;color:#848e9c;}
+.stat-val{font-size:12px;font-weight:600;}
+.big-price{font-size:22px;font-weight:700;}
+.chart-area{flex:1;display:flex;flex-direction:column;overflow:hidden;}
+.chart-toolbar{display:flex;align-items:center;gap:2px;padding:6px 10px;background:#161a1e;border-bottom:1px solid #2b2f36;flex-shrink:0;}
+.tf-btn{padding:2px 8px;border-radius:3px;cursor:pointer;color:#848e9c;border:none;background:transparent;font-size:11px;font-family:inherit;}
+.tf-btn:hover{color:#eaecef;background:#2b2f36;}
+.tf-btn.active{color:#f0b90b;background:#2b2f36;}
+.chart-canvas-wrap{flex:1;position:relative;overflow:hidden;}
+canvas{display:block;}
+.trade-area{display:flex;height:200px;border-top:1px solid #2b2f36;flex-shrink:0;}
+.order-book{width:180px;border-right:1px solid #2b2f36;display:flex;flex-direction:column;background:#161a1e;}
+.ob-header{padding:5px 10px;font-size:9px;color:#848e9c;border-bottom:1px solid #2b2f36;display:flex;justify-content:space-between;}
+.ob-body{flex:1;overflow-y:auto;display:flex;flex-direction:column;}
+.ob-asks{flex:1;display:flex;flex-direction:column;justify-content:flex-end;}
+.ob-row{display:flex;align-items:center;padding:1.5px 10px;position:relative;cursor:pointer;}
+.ob-row:hover{background:#1e2329;}
+.ob-bar{position:absolute;right:0;top:0;bottom:0;opacity:.12;}
+.ob-price{font-size:11px;min-width:70px;}
+.ob-qty{font-size:11px;color:#848e9c;margin-left:auto;}
+.ob-spread{padding:4px 10px;background:#1e2329;display:flex;justify-content:space-between;align-items:center;}
+.spread-price{font-size:13px;font-weight:700;}
+.trade-panel{flex:1;display:flex;background:#161a1e;}
+.buy-sell{flex:1;padding:10px;display:flex;flex-direction:column;gap:5px;border-right:1px solid #2b2f36;}
+.buy-sell:last-child{border-right:none;}
+.bs-tab{padding:5px;text-align:center;border-radius:3px;font-size:11px;font-weight:600;}
+.bs-tab.buy{background:#0ecb81;color:#000;}
+.bs-tab.sell{background:#f6465d;color:#fff;}
+.order-type-sel{background:#0b0e11;border:1px solid #2b2f36;color:#eaecef;padding:4px 6px;border-radius:3px;font-size:11px;font-family:inherit;outline:none;width:100%;}
+.trade-input{display:flex;align-items:center;background:#0b0e11;border:1px solid #2b2f36;border-radius:3px;padding:4px 8px;}
+.trade-input input{flex:1;background:transparent;border:none;color:#eaecef;font-size:11px;outline:none;font-family:inherit;min-width:0;}
+.trade-input .unit{font-size:10px;color:#848e9c;flex-shrink:0;}
+.pct-btns{display:flex;gap:3px;}
+.pct-btn{flex:1;padding:3px 0;background:#2b2f36;border:none;color:#848e9c;border-radius:3px;font-size:9px;cursor:pointer;font-family:inherit;}
+.pct-btn:hover{background:#363a45;color:#eaecef;}
+.trade-btn-buy{width:100%;padding:8px;background:#0ecb81;border:none;color:#000;font-weight:700;border-radius:4px;font-size:12px;cursor:pointer;font-family:inherit;margin-top:auto;}
+.trade-btn-sell{width:100%;padding:8px;background:#f6465d;border:none;color:#fff;font-weight:700;border-radius:4px;font-size:12px;cursor:pointer;font-family:inherit;margin-top:auto;}
+.avail{font-size:10px;color:#848e9c;display:flex;justify-content:space-between;}
+.right-panel{width:150px;background:#161a1e;border-left:1px solid #2b2f36;display:flex;flex-direction:column;flex-shrink:0;}
+.rp-header{padding:5px 10px;font-size:9px;color:#848e9c;border-bottom:1px solid #2b2f36;display:flex;justify-content:space-between;}
+.trade-list{flex:1;overflow-y:auto;}
+.trade-row{display:flex;padding:2px 10px;align-items:center;}
+.trade-row .tp{font-size:10px;min-width:65px;}
+.trade-row .tq{font-size:10px;color:#848e9c;margin-left:auto;}
+.trade-row .tt{font-size:9px;color:#848e9c;margin-left:4px;}
+::-webkit-scrollbar{width:3px;height:3px;}
+::-webkit-scrollbar-track{background:#0b0e11;}
+::-webkit-scrollbar-thumb{background:#2b2f36;border-radius:2px;}
+
+/* ========== P2P ========== */
+#p2pScreen{background:#0b0e11;}
+.p2p-content{flex:1;padding:20px;overflow-y:auto;}
+.p2p-header-bar{display:flex;align-items:center;gap:16px;margin-bottom:20px;flex-wrap:wrap;}
+.p2p-title{font-size:20px;font-weight:700;color:#eaecef;}
+.p2p-badge{background:#f0b90b;color:#000;font-size:10px;font-weight:700;padding:3px 10px;border-radius:12px;}
+.p2p-filters{display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap;align-items:center;}
+.p2p-filter-tabs{display:flex;gap:0;border:1px solid #2b2f36;border-radius:4px;overflow:hidden;}
+.p2p-ftab{padding:7px 18px;cursor:pointer;color:#848e9c;font-size:12px;background:#161a1e;border:none;font-family:inherit;transition:all .15s;}
+.p2p-ftab.active.buy{background:#0ecb81;color:#000;font-weight:700;}
+.p2p-ftab.active.sell{background:#f6465d;color:#fff;font-weight:700;}
+.p2p-coin-sel{background:#161a1e;border:1px solid #2b2f36;color:#eaecef;padding:7px 12px;border-radius:4px;font-size:12px;font-family:inherit;outline:none;cursor:pointer;}
+.p2p-amount-inp{background:#161a1e;border:1px solid #2b2f36;color:#eaecef;padding:7px 12px;border-radius:4px;font-size:12px;font-family:inherit;outline:none;width:160px;}
+.p2p-amount-inp::placeholder{color:#3d4147;}
+.p2p-amount-inp:focus{border-color:#f0b90b;}
+.p2p-search-btn{padding:7px 18px;background:#f0b90b;border:none;color:#000;font-weight:700;border-radius:4px;font-size:12px;cursor:pointer;font-family:inherit;}
+.p2p-table-hdr{display:grid;grid-template-columns:2fr 1fr 1.5fr 1.5fr 1fr 1.2fr;gap:0;padding:10px 16px;background:#161a1e;border:1px solid #2b2f36;border-bottom:none;border-radius:6px 6px 0 0;font-size:10px;color:#848e9c;}
+.p2p-row{display:grid;grid-template-columns:2fr 1fr 1.5fr 1.5fr 1fr 1.2fr;gap:0;padding:14px 16px;background:#161a1e;border:1px solid #2b2f36;border-top:none;align-items:center;transition:background .1s;}
+.p2p-row:hover{background:#1e2329;}
+.seller-info{display:flex;align-items:center;gap:10px;}
+.seller-avatar{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;}
+.seller-name{font-size:12px;font-weight:600;color:#eaecef;}
+.seller-meta{font-size:10px;color:#848e9c;margin-top:2px;}
+.seller-badge{display:inline-block;background:#f0b90b22;color:#f0b90b;font-size:9px;padding:1px 6px;border-radius:3px;margin-left:4px;}
+.p2p-price{font-size:14px;font-weight:700;color:#eaecef;}
+.p2p-price-cur{font-size:10px;color:#848e9c;}
+.limit-range{font-size:11px;color:#eaecef;}
+.limit-label{font-size:10px;color:#848e9c;margin-top:2px;}
+.payment-pills{display:flex;gap:4px;flex-wrap:wrap;}
+.payment-pill{background:#1e2329;border:1px solid #2b2f36;padding:2px 8px;border-radius:3px;font-size:9px;color:#848e9c;}
+.waBtn{display:flex;align-items:center;gap:6px;background:#25d366;border:none;color:#fff;padding:8px 14px;border-radius:5px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit;transition:opacity .15s;white-space:nowrap;}
+.waBtn:hover{opacity:.88;}
+.wa-icon{width:16px;height:16px;flex-shrink:0;}
+.online-dot{width:7px;height:7px;border-radius:50%;background:#0ecb81;display:inline-block;margin-right:4px;}
+
+/* ========== ORDER MODAL ========== */
+.modal-overlay{display:none;position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.7);z-index:100;align-items:center;justify-content:center;}
+.modal-overlay.open{display:flex;}
+.modal-box{background:#161a1e;border:1px solid #2b2f36;border-radius:8px;padding:28px;width:420px;max-width:95vw;}
+.modal-title{font-size:16px;font-weight:700;margin-bottom:20px;color:#eaecef;}
+.modal-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #1e2329;}
+.modal-row:last-of-type{border-bottom:none;}
+.modal-label{font-size:11px;color:#848e9c;}
+.modal-val{font-size:12px;font-weight:600;color:#eaecef;}
+.modal-inp{width:100%;background:#0b0e11;border:1px solid #2b2f36;color:#eaecef;padding:10px 12px;border-radius:4px;font-size:13px;outline:none;font-family:inherit;margin-top:12px;}
+.modal-inp:focus{border-color:#f0b90b;}
+.modal-btns{display:flex;gap:10px;margin-top:20px;}
+.modal-cancel{flex:1;padding:10px;background:transparent;border:1px solid #2b2f36;color:#848e9c;border-radius:4px;font-size:12px;cursor:pointer;font-family:inherit;}
+.modal-wa{flex:2;display:flex;align-items:center;justify-content:center;gap:8px;background:#25d366;border:none;color:#fff;padding:10px;border-radius:4px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;}
+</style>
+
+<!-- ========== LOGIN ========== -->
+<div id="loginScreen" class="screen active">
+  <div class="login-wrap">
+    <div class="login-logo">
+      <div class="logo-txt">CRYPTEX</div>
+      <div class="logo-sub">Tu exchange de confianza</div>
+    </div>
+    <div class="login-card">
+      <div class="login-tabs">
+        <div class="login-tab active" onclick="switchLoginTab('login')">Iniciar sesión</div>
+        <div class="login-tab" onclick="switchLoginTab('register')">Registrarse</div>
+      </div>
+      <div id="loginForm">
+        <div class="form-group">
+          <label class="form-label">Correo electrónico</label>
+          <input class="form-input" id="emailInp" type="email" placeholder="tucorreo@email.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Contraseña</label>
+          <input class="form-input" id="passInp" type="password" placeholder="••••••••">
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+          <label style="display:flex;align-items:center;gap:6px;font-size:11px;color:#848e9c;cursor:pointer;">
+            <input type="checkbox" style="accent-color:#f0b90b;"> Recordarme
+          </label>
+          <span style="font-size:11px;color:#f0b90b;cursor:pointer;">¿Olvidaste tu contraseña?</span>
+        </div>
+        <button class="login-btn" onclick="doLogin()">INICIAR SESIÓN</button>
+        <div class="demo-hint">Demo: ingresa cualquier email y contraseña — <span>haz clic en Iniciar sesión</span></div>
+      </div>
+      <div id="registerForm" style="display:none;">
+        <div class="form-group"><label class="form-label">Correo electrónico</label><input class="form-input" placeholder="tucorreo@email.com"></div>
+        <div class="form-group"><label class="form-label">Contraseña</label><input class="form-input" type="password" placeholder="Mín. 8 caracteres"></div>
+        <div class="form-group"><label class="form-label">Confirmar contraseña</label><input class="form-input" type="password" placeholder="Repite tu contraseña"></div>
+        <div class="form-group"><label class="form-label">Código de referido (opcional)</label><input class="form-input" placeholder="CRYPTEX2025"></div>
+        <div style="margin-bottom:16px;"><label style="display:flex;align-items:flex-start;gap:8px;font-size:11px;color:#848e9c;cursor:pointer;"><input type="checkbox" style="accent-color:#f0b90b;margin-top:2px;"> Acepto los Términos de Servicio y la Política de Privacidad</label></div>
+        <button class="login-btn" onclick="doLogin()">CREAR CUENTA</button>
+      </div>
+    </div>
+    <div class="login-footer">¿Problemas para entrar? <a>Contactar soporte</a></div>
+  </div>
+</div>
+
+<!-- ========== DASHBOARD ========== -->
+<div id="dashScreen" class="screen">
+  <div class="topnav">
+    <div class="logo">CRYPTEX</div>
+    <div class="nav-tabs">
+      <div class="nav-tab active" onclick="showTab('dash')">Exchange</div>
+      <div class="nav-tab" onclick="showTab('p2p')">P2P</div>
+      <div class="nav-tab">Spot</div>
+      <div class="nav-tab">Futuros</div>
+      <div class="nav-tab">Cartera</div>
+    </div>
+    <div class="nav-right">
+      <div class="ticker-mini">
+        BTC <span class="tick-up" id="btcTick">$98,450</span>
+        ETH <span class="tick-up" id="ethTick">$3,200</span>
+        SOL <span class="tick-up" id="solTick">$182</span>
+      </div>
+      <div class="user-avatar" title="Mi cuenta">U</div>
+      <button class="btn-logout" onclick="doLogout()">Salir</button>
+    </div>
+  </div>
+  <div class="dash-content">
+    <div class="market-panel">
+      <div class="market-search"><input type="text" placeholder="Buscar par..." id="searchInput" oninput="filterMarkets()"></div>
+      <div class="market-list-hdr"><span>Par</span><span>Precio / %</span></div>
+      <div class="market-list" id="marketList"></div>
+    </div>
+    <div class="center">
+      <div class="pair-header">
+        <div>
+          <div class="pair-coins up" id="pairTitle">BTC/USDT</div>
+          <div class="pair-full">Bitcoin</div>
+        </div>
+        <div class="stat-block"><div class="stat-label">Precio USDT</div><div class="big-price up" id="livePrice">98,450.00</div><div class="stat-val up" id="livePct">+2.34%</div></div>
+        <div class="stat-block"><div class="stat-label">24h Máx</div><div class="stat-val" id="h24">99,200</div></div>
+        <div class="stat-block"><div class="stat-label">24h Mín</div><div class="stat-val" id="l24">96,800</div></div>
+        <div class="stat-block"><div class="stat-label">Vol 24h</div><div class="stat-val">1.81B</div></div>
+      </div>
+      <div class="chart-area">
+        <div class="chart-toolbar">
+          <span style="font-size:10px;color:#848e9c;margin-right:8px;">Intervalo:</span>
+          <button class="tf-btn" onclick="setTF(this,'1m')">1m</button>
+          <button class="tf-btn" onclick="setTF(this,'5m')">5m</button>
+          <button class="tf-btn" onclick="setTF(this,'15m')">15m</button>
+          <button class="tf-btn active" onclick="setTF(this,'1h')">1h</button>
+          <button class="tf-btn" onclick="setTF(this,'4h')">4h</button>
+          <button class="tf-btn" onclick="setTF(this,'1d')">1D</button>
+          <button class="tf-btn" onclick="setTF(this,'1w')">1W</button>
+          <span id="hoverInfo" style="margin-left:14px;font-size:10px;color:#848e9c;"></span>
+        </div>
+        <div class="chart-canvas-wrap" id="chartWrap"><canvas id="chartCanvas"></canvas></div>
+      </div>
+      <div class="trade-area">
+        <div class="order-book">
+          <div class="ob-header"><span>Precio (USDT)</span><span>Cant.</span></div>
+          <div class="ob-body"><div class="ob-asks" id="obAsks"></div>
+            <div class="ob-spread"><span class="spread-price up" id="spreadPrice">98,450</span><span style="font-size:9px;color:#848e9c;">≈USD</span></div>
+            <div id="obBids"></div>
+          </div>
+        </div>
+        <div class="trade-panel">
+          <div class="buy-sell">
+            <div class="bs-tab buy">Comprar BTC</div>
+            <select class="order-type-sel"><option>Límite</option><option>Mercado</option><option>Stop-Limit</option></select>
+            <div class="avail"><span>Disponible</span><span style="color:#eaecef;">1,245.32 USDT</span></div>
+            <div class="trade-input"><span style="font-size:10px;color:#848e9c;margin-right:6px;">Precio</span><input type="text" id="buyPrice" value="98,450.00"><span class="unit">USDT</span></div>
+            <div class="trade-input"><span style="font-size:10px;color:#848e9c;margin-right:6px;">Cantidad</span><input type="text" id="buyQty" placeholder="0.00000"><span class="unit">BTC</span></div>
+            <div class="pct-btns"><button class="pct-btn" onclick="setPct('buy',25)">25%</button><button class="pct-btn" onclick="setPct('buy',50)">50%</button><button class="pct-btn" onclick="setPct('buy',75)">75%</button><button class="pct-btn" onclick="setPct('buy',100)">100%</button></div>
+            <div class="trade-input"><span style="font-size:10px;color:#848e9c;margin-right:6px;">Total</span><input type="text" id="buyTotal" placeholder="0.00"><span class="unit">USDT</span></div>
+            <button class="trade-btn-buy" onclick="placeOrder('buy')">Comprar BTC</button>
+          </div>
+          <div class="buy-sell">
+            <div class="bs-tab sell">Vender BTC</div>
+            <select class="order-type-sel"><option>Límite</option><option>Mercado</option><option>Stop-Limit</option></select>
+            <div class="avail"><span>Disponible</span><span style="color:#eaecef;">0.01248 BTC</span></div>
+            <div class="trade-input"><span style="font-size:10px;color:#848e9c;margin-right:6px;">Precio</span><input type="text" id="sellPrice" value="98,450.00"><span class="unit">USDT</span></div>
+            <div class="trade-input"><span style="font-size:10px;color:#848e9c;margin-right:6px;">Cantidad</span><input type="text" id="sellQty" placeholder="0.00000"><span class="unit">BTC</span></div>
+            <div class="pct-btns"><button class="pct-btn" onclick="setPct('sell',25)">25%</button><button class="pct-btn" onclick="setPct('sell',50)">50%</button><button class="pct-btn" onclick="setPct('sell',75)">75%</button><button class="pct-btn" onclick="setPct('sell',100)">100%</button></div>
+            <div class="trade-input"><span style="font-size:10px;color:#848e9c;margin-right:6px;">Total</span><input type="text" id="sellTotal" placeholder="0.00"><span class="unit">USDT</span></div>
+            <button class="trade-btn-sell" onclick="placeOrder('sell')">Vender BTC</button>
+          </div>
+        </div>
+        <div class="right-panel">
+          <div class="rp-header"><span>Precio (USDT)</span><span>Cant.</span></div>
+          <div class="trade-list" id="recentTrades"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== P2P ========== -->
+<div id="p2pScreen" class="screen">
+  <div class="topnav">
+    <div class="logo">CRYPTEX</div>
+    <div class="nav-tabs">
+      <div class="nav-tab" onclick="showTab('dash')">Exchange</div>
+      <div class="nav-tab active" onclick="showTab('p2p')">P2P</div>
+      <div class="nav-tab">Spot</div>
+      <div class="nav-tab">Futuros</div>
+      <div class="nav-tab">Cartera</div>
+    </div>
+    <div class="nav-right">
+      <div class="user-avatar">U</div>
+      <button class="btn-logout" onclick="doLogout()">Salir</button>
+    </div>
+  </div>
+
+  <div class="p2p-content">
+    <div class="p2p-header-bar">
+      <div class="p2p-title">Mercado P2P</div>
+      <div class="p2p-badge">EN VIVO</div>
+      <span style="font-size:11px;color:#848e9c;">Compra y vende cripto directamente con otros usuarios</span>
+    </div>
+    <div class="p2p-filters">
+      <div class="p2p-filter-tabs">
+        <button class="p2p-ftab active buy" id="ftBuy" onclick="setP2PTab('buy')">Comprar</button>
+        <button class="p2p-ftab sell" id="ftSell" onclick="setP2PTab('sell')">Vender</button>
+      </div>
+      <select class="p2p-coin-sel" id="p2pCoin" onchange="renderP2P()">
+        <option value="USDT">USDT</option>
+        <option value="BTC">BTC</option>
+        <option value="ETH">ETH</option>
+        <option value="BNB">BNB</option>
+        <option value="SOL">SOL</option>
+        <option value="ADA">ADA</option>
+        <option value="DOGE">DOGE</option>
+      </select>
+      <select class="p2p-coin-sel" id="p2pFiat">
+        <option>COP</option><option>USD</option><option>MXN</option><option>PEN</option><option>ARS</option>
+      </select>
+      <input class="p2p-amount-inp" placeholder="Monto a comprar..." id="p2pAmt">
+      <button class="p2p-search-btn" onclick="renderP2P()">Buscar</button>
+    </div>
+    <div class="p2p-table-hdr">
+      <span>Vendedor</span><span>Precio</span><span>Disponible</span><span>Límite</span><span>Pago</span><span style="text-align:right;">Acción</span>
+    </div>
+    <div id="p2pList"></div>
+  </div>
+
+  <!-- ORDER MODAL -->
+  <div class="modal-overlay" id="orderModal">
+    <div class="modal-box">
+      <div class="modal-title" id="modalTitle">Comprar USDT</div>
+      <div class="modal-row"><span class="modal-label">Precio</span><span class="modal-val" id="modalPrice">-</span></div>
+      <div class="modal-row"><span class="modal-label">Disponible</span><span class="modal-val" id="modalAvail">-</span></div>
+      <div class="modal-row"><span class="modal-label">Límite</span><span class="modal-val" id="modalLimit">-</span></div>
+      <div class="modal-row"><span class="modal-label">Método de pago</span><span class="modal-val" id="modalPay">-</span></div>
+      <div class="modal-row"><span class="modal-label">Vendedor</span><span class="modal-val" id="modalSeller">-</span></div>
+      <input class="modal-inp" type="number" placeholder="Ingresa el monto en COP que quieres pagar..." id="modalAmt">
+      <div style="font-size:10px;color:#848e9c;margin-top:8px;">El vendedor tiene <span style="color:#0ecb81;">15 minutos</span> para confirmar el pago. Procede solo si ya realizaste la transferencia.</div>
+      <div class="modal-btns">
+        <button class="modal-cancel" onclick="closeModal()">Cancelar</button>
+        <button class="modal-wa" id="modalWaBtn">
+          <svg class="wa-icon" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.134.562 4.133 1.541 5.866L0 24l6.284-1.508A11.934 11.934 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.8 9.8 0 01-5.031-1.383l-.361-.214-3.732.896.936-3.624-.235-.374A9.778 9.778 0 012.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z"/></svg>
+          Contactar por WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const markets=[
+  {pair:'BTC/USDT',name:'Bitcoin',price:98450,pct:2.34,up:true},
+  {pair:'ETH/USDT',name:'Ethereum',price:3200,pct:1.87,up:true},
+  {pair:'BNB/USDT',name:'BNB',price:612,pct:-0.84,up:false},
+  {pair:'SOL/USDT',name:'Solana',price:182.4,pct:5.21,up:true},
+  {pair:'XRP/USDT',name:'Ripple',price:0.6312,pct:-1.23,up:false},
+  {pair:'ADA/USDT',name:'Cardano',price:0.4821,pct:3.14,up:true},
+  {pair:'DOGE/USDT',name:'Dogecoin',price:0.1843,pct:-2.01,up:false},
+  {pair:'DOT/USDT',name:'Polkadot',price:8.42,pct:0.95,up:true},
+  {pair:'AVAX/USDT',name:'Avalanche',price:42.15,pct:4.67,up:true},
+  {pair:'LINK/USDT',name:'Chainlink',price:18.32,pct:-0.44,up:false},
+];
+
+const p2pSellers=[
+  {name:'CarlosTrader',trades:1842,rating:99.1,online:true,waNum:'573001234567',price:4285,available:8420,minLimit:50000,maxLimit:5000000,methods:['Nequi','Bancolombia','Daviplata'],avatarBg:'#f0b90b22',avatarTxt:'#f0b90b',coin:'USDT'},
+  {name:'CryptoReina',trades:956,rating:98.4,online:true,waNum:'573109876543',price:4288,available:3100,minLimit:100000,maxLimit:2000000,methods:['Nequi','Davivienda'],avatarBg:'#0ecb8122',avatarTxt:'#0ecb81',coin:'USDT'},
+  {name:'BTCMaestro',trades:3421,rating:99.7,online:false,waNum:'573155557777',price:4281,available:15000,minLimit:200000,maxLimit:10000000,methods:['Bancolombia','PSE','BBVA'],avatarBg:'#378add22',avatarTxt:'#378add',coin:'USDT'},
+  {name:'SolanaKing',trades:412,rating:97.2,online:true,waNum:'573144445555',price:4290,available:2200,minLimit:50000,maxLimit:1000000,methods:['Nequi','Efecty'],avatarBg:'#7f77dd22',avatarTxt:'#7f77dd',coin:'USDT'},
+  {name:'CryptoJuanpa',trades:2100,rating:98.9,online:true,waNum:'573133334444',price:4283,available:6700,minLimit:150000,maxLimit:8000000,methods:['Daviplata','Bancolombia','Nequi'],avatarBg:'#d85a3022',avatarTxt:'#d85a30',coin:'USDT'},
+  {name:'PabloBTC',trades:788,rating:97.8,online:false,waNum:'573122223333',price:385000000,available:0.05,minLimit:500000,maxLimit:20000000,methods:['Bancolombia','PSE'],avatarBg:'#f0b90b22',avatarTxt:'#f0b90b',coin:'BTC'},
+  {name:'EthMaster',trades:1200,rating:99.0,online:true,waNum:'573111112222',price:12500000,available:0.8,minLimit:200000,maxLimit:15000000,methods:['Nequi','Davivienda'],avatarBg:'#0ecb8122',avatarTxt:'#0ecb81',coin:'ETH'},
+  {name:'SolTrader99',trades:340,rating:96.5,online:true,waNum:'573000001111',price:690000,available:25,minLimit:100000,maxLimit:3000000,methods:['Nequi','Efecty'],avatarBg:'#378add22',avatarTxt:'#378add',coin:'SOL'},
+];
+
+let selectedMarket=markets[0];
+let candleData=[];
+let hoverIdx=-1;
+let p2pMode='buy';
+let currentSeller=null;
+
+function fmt(n,d=2){
+  if(n>=1000)return n.toLocaleString('es-CO',{minimumFractionDigits:d,maximumFractionDigits:d});
+  return n.toFixed(d>4?4:d);
+}
+function fmtCOP(n){return n.toLocaleString('es-CO',{minimumFractionDigits:0,maximumFractionDigits:0});}
+
+function switchLoginTab(tab){
+  document.querySelectorAll('.login-tab').forEach((t,i)=>t.classList.toggle('active',i===(tab==='login'?0:1)));
+  document.getElementById('loginForm').style.display=tab==='login'?'block':'none';
+  document.getElementById('registerForm').style.display=tab==='register'?'block':'none';
+}
+
+function doLogin(){
+  const em=document.getElementById('emailInp').value||'user@demo.com';
+  document.querySelector('.user-avatar').title=em;
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('dashScreen').classList.add('active');
+  initDash();
+}
+
+function doLogout(){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('loginScreen').classList.add('active');
+  document.getElementById('emailInp').value='';
+  document.getElementById('passInp').value='';
+}
+
+function showTab(tab){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  if(tab==='dash') document.getElementById('dashScreen').classList.add('active');
+  else if(tab==='p2p'){
+    document.getElementById('p2pScreen').classList.add('active');
+    renderP2P();
+  }
+}
+
+/* ---- DASHBOARD ---- */
+function initDash(){
+  generateCandles(selectedMarket.price);
+  renderMarkets();
+  renderOrderBook(selectedMarket.price);
+  renderRecentTrades(selectedMarket.price);
+  drawChart();
+}
+
+function renderMarkets(filter=''){
+  const list=document.getElementById('marketList');
+  list.innerHTML='';
+  markets.filter(m=>m.pair.toLowerCase().includes(filter.toLowerCase())).forEach(m=>{
+    const div=document.createElement('div');
+    div.className='mkt-item'+(m.pair===selectedMarket.pair?' active':'');
+    div.innerHTML=`<div><div class="pair">${m.pair.split('/')[0]}</div><div class="base">/${m.pair.split('/')[1]}</div></div>
+      <div class="pcol"><div class="pp ${m.up?'up':'down'}">${fmt(m.price,m.price<10?4:2)}</div><div class="ch ${m.up?'up':'down'}">${(m.up?'+':'')+m.pct.toFixed(2)+'%'}</div></div>`;
+    div.onclick=()=>{selectedMarket=m;selectMarket(m);renderMarkets(filter);};
+    list.appendChild(div);
+  });
+}
+
+function filterMarkets(){renderMarkets(document.getElementById('searchInput').value);}
+
+function selectMarket(m){
+  document.getElementById('pairTitle').textContent=m.pair;
+  document.getElementById('livePrice').textContent=fmt(m.price,m.price<10?4:2);
+  document.getElementById('livePct').textContent=(m.up?'+':'')+m.pct.toFixed(2)+'%';
+  document.getElementById('livePct').className='stat-val '+(m.up?'up':'down');
+  document.getElementById('livePrice').className='big-price '+(m.up?'up':'down');
+  document.getElementById('h24').textContent=fmt(m.price*1.0078);
+  document.getElementById('l24').textContent=fmt(m.price*0.9823);
+  document.getElementById('spreadPrice').textContent=fmt(m.price);
+  document.getElementById('buyPrice').value=fmt(m.price);
+  document.getElementById('sellPrice').value=fmt(m.price);
+  generateCandles(m.price);
+  renderOrderBook(m.price);
+  renderRecentTrades(m.price);
+}
+
+function generateCandles(base){
+  candleData=[];
+  let p=base*0.97;
+  for(let i=0;i<80;i++){
+    const o=p,move=(Math.random()-.48)*p*.012;
+    const c=Math.max(p*.985,Math.min(p*1.015,p+move));
+    const h=Math.max(o,c)+Math.random()*p*.004;
+    const l=Math.min(o,c)-Math.random()*p*.004;
+    candleData.push({o,h,l,c,vol:50+Math.random()*200});
+    p=c;
+  }
+}
+
+const canvas=document.getElementById('chartCanvas');
+const ctx=canvas.getContext('2d');
+
+function resizeCanvas(){const w=document.getElementById('chartWrap');canvas.width=w.clientWidth;canvas.height=w.clientHeight;}
+
+function drawChart(){
+  resizeCanvas();
+  const W=canvas.width,H=canvas.height;
+  const VPAD=30,HPAD_R=65,HPAD_L=10;
+  const VOL_H=H*.18,chartH=H-VPAD-VOL_H-10;
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle='#0b0e11';ctx.fillRect(0,0,W,H);
+  if(!candleData.length)return;
+  const ps=candleData.flatMap(d=>[d.h,d.l]);
+  const pMin=Math.min(...ps),pMax=Math.max(...ps),pRange=pMax-pMin||1;
+  const vMax=Math.max(...candleData.map(d=>d.vol));
+  const cw=(W-HPAD_L-HPAD_R)/candleData.length,bw=Math.max(1,cw*.6);
+  const toY=p=>VPAD+(1-(p-pMin)/pRange)*chartH;
+  ctx.strokeStyle='#1e2329';ctx.lineWidth=.5;
+  for(let i=0;i<=5;i++){
+    const y=VPAD+(chartH/5)*i;
+    ctx.beginPath();ctx.moveTo(HPAD_L,y);ctx.lineTo(W-HPAD_R,y);ctx.stroke();
+    ctx.fillStyle='#848e9c';ctx.font='9px monospace';ctx.textAlign='right';
+    ctx.fillText(fmt(pMax-(pRange/5)*i),W-2,y+3);
+  }
+  if(hoverIdx>=0&&hoverIdx<candleData.length){
+    const x=HPAD_L+(hoverIdx+.5)*cw;
+    ctx.strokeStyle='#2b2f36';ctx.lineWidth=.5;ctx.setLineDash([3,3]);
+    ctx.beginPath();ctx.moveTo(x,VPAD);ctx.lineTo(x,H-VOL_H);ctx.stroke();
+    ctx.setLineDash([]);
+    const d=candleData[hoverIdx];
+    document.getElementById('hoverInfo').textContent=`O:${fmt(d.o)} H:${fmt(d.h)} L:${fmt(d.l)} C:${fmt(d.c)}`;
+  }
+  candleData.forEach((d,i)=>{
+    const x=HPAD_L+i*cw,vy=VPAD+chartH+(d.vol/vMax)*VOL_H;
+    ctx.fillStyle=d.c>=d.o?'rgba(14,203,129,.35)':'rgba(246,70,93,.35)';
+    ctx.fillRect(x+(cw-bw)/2,H-VOL_H+(1-d.vol/vMax)*VOL_H,bw,(d.vol/vMax)*VOL_H);
+  });
+  const ema=[];let sum=0;
+  candleData.forEach((d,i)=>{sum+=d.c;if(i>=20)sum-=candleData[i-20].c;ema.push(i>=19?sum/20:null);});
+  ctx.beginPath();ctx.strokeStyle='#f0b90b';ctx.lineWidth=1;let started=false;
+  ema.forEach((v,i)=>{if(v===null)return;const x=HPAD_L+(i+.5)*cw;if(!started){ctx.moveTo(x,toY(v));started=true;}else ctx.lineTo(x,toY(v));});
+  ctx.stroke();
+  candleData.forEach((d,i)=>{
+    const x=HPAD_L+i*cw,cx=x+cw/2,up=d.c>=d.o,col=up?'#0ecb81':'#f6465d';
+    ctx.strokeStyle=col;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(cx,toY(d.h));ctx.lineTo(cx,toY(d.l));ctx.stroke();
+    const bt=toY(Math.max(d.o,d.c)),bh=Math.max(1,Math.abs(toY(d.o)-toY(d.c)));
+    ctx.fillStyle=col;ctx.fillRect(x+(cw-bw)/2,bt,bw,bh);
+    if(i===hoverIdx){ctx.strokeStyle='#ffffff44';ctx.lineWidth=1;ctx.strokeRect(x+(cw-bw)/2-1,bt-1,bw+2,bh+2);}
+  });
+  const lastC=candleData[candleData.length-1].c,lastY=toY(lastC);
+  ctx.strokeStyle='#f0b90b55';ctx.lineWidth=1;ctx.setLineDash([4,4]);
+  ctx.beginPath();ctx.moveTo(HPAD_L,lastY);ctx.lineTo(W-HPAD_R,lastY);ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle='#f0b90b';ctx.fillRect(W-HPAD_R+2,lastY-9,HPAD_R-4,18);
+  ctx.fillStyle='#000';ctx.font='bold 9px monospace';ctx.textAlign='center';ctx.fillText(fmt(lastC),W-HPAD_R/2+2,lastY+3);
+}
+
+canvas.addEventListener('mousemove',e=>{
+  const rect=canvas.getBoundingClientRect();
+  const mx=e.clientX-rect.left;
+  const cw=(canvas.width-10-65)/candleData.length;
+  const idx=Math.floor((mx-10)/cw);
+  hoverIdx=(idx>=0&&idx<candleData.length)?idx:-1;
+  drawChart();
+});
+canvas.addEventListener('mouseleave',()=>{hoverIdx=-1;document.getElementById('hoverInfo').textContent='';drawChart();});
+
+function renderOrderBook(base){
+  const asks=[],bids=[];
+  for(let i=0;i<10;i++){
+    const off=(i+1)*base*.0003;
+    asks.unshift({price:base+off,qty:(Math.random()*2+.1).toFixed(4)});
+    bids.push({price:base-off,qty:(Math.random()*2+.1).toFixed(4)});
+  }
+  const maxQ=Math.max(...asks.map(a=>parseFloat(a.qty)),...bids.map(b=>parseFloat(b.qty)));
+  document.getElementById('obAsks').innerHTML=asks.map(a=>`<div class="ob-row"><div class="ob-bar" style="width:${(parseFloat(a.qty)/maxQ*100).toFixed(0)}%;background:#f6465d;"></div><span class="ob-price down">${fmt(a.price)}</span><span class="ob-qty">${a.qty}</span></div>`).join('');
+  document.getElementById('obBids').innerHTML=bids.map(b=>`<div class="ob-row"><div class="ob-bar" style="width:${(parseFloat(b.qty)/maxQ*100).toFixed(0)}%;background:#0ecb81;"></div><span class="ob-price up">${fmt(b.price)}</span><span class="ob-qty">${b.qty}</span></div>`).join('');
+}
+
+function renderRecentTrades(base){
+  const rows=[];
+  for(let i=0;i<30;i++){
+    const up=Math.random()>.45,p=base*(1+(Math.random()-.5)*.002),q=(Math.random()*.5+.001).toFixed(4);
+    const t=`${String(Math.floor(Math.random()*59)).padStart(2,'0')}:${String(Math.floor(Math.random()*59)).padStart(2,'0')}`;
+    rows.push(`<div class="trade-row"><span class="tp ${up?'up':'down'}">${fmt(p)}</span><span class="tq">${q}</span><span class="tt">${t}</span></div>`);
+  }
+  document.getElementById('recentTrades').innerHTML=rows.join('');
+}
+
+function setTF(btn,tf){
+  document.querySelectorAll('.tf-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  generateCandles(selectedMarket.price);drawChart();
+}
+
+function setPct(side,pct){
+  const p=selectedMarket.price;
+  if(side==='buy'){const t=1245.32*pct/100;document.getElementById('buyTotal').value=t.toFixed(2);document.getElementById('buyQty').value=(t/p).toFixed(6);}
+  else{const q=0.01248*pct/100;document.getElementById('sellQty').value=q.toFixed(6);document.getElementById('sellTotal').value=(q*p).toFixed(2);}
+}
+
+function placeOrder(side){
+  const qty=side==='buy'?document.getElementById('buyQty').value:document.getElementById('sellQty').value;
+  if(!qty||parseFloat(qty)<=0){alert('Ingresa una cantidad válida');return;}
+  alert(`Orden de ${side==='buy'?'COMPRA':'VENTA'} enviada\nCantidad: ${qty} ${selectedMarket.pair.split('/')[0]}`);
+}
+
+/* ---- LIVE ANIMATION ---- */
+function animatePrices(){
+  markets.forEach(m=>{
+    const drift=(Math.random()-.495)*m.price*.0008;
+    m.price=Math.max(m.price*.98,m.price+drift);
+    if(m.pair===selectedMarket.pair){
+      document.getElementById('livePrice').textContent=fmt(m.price,m.price<10?4:2);
+      document.getElementById('spreadPrice').textContent=fmt(m.price);
+      if(candleData.length){const l=candleData[candleData.length-1];l.c=m.price;l.h=Math.max(l.h,m.price);l.l=Math.min(l.l,m.price);}
+    }
+  });
+  document.getElementById('btcTick').textContent='$'+fmt(markets[0].price);
+  document.getElementById('ethTick').textContent='$'+fmt(markets[1].price);
+  document.getElementById('solTick').textContent='$'+fmt(markets[3].price);
+  renderMarkets(document.getElementById('searchInput')?document.getElementById('searchInput').value:'');
+  drawChart();
+  if(Math.random()<.15){
+    renderOrderBook(selectedMarket.price);
+    const list=document.getElementById('recentTrades');
+    const up=Math.random()>.45,q=(Math.random()*.3+.001).toFixed(4);
+    const now=new Date();
+    const t=`${String(now.getMinutes()).padStart(2,'0')}:${String(now.getSeconds()).padStart(2,'0')}`;
+    const row=document.createElement('div');
+    row.className='trade-row';
+    row.innerHTML=`<span class="tp ${up?'up':'down'}">${fmt(selectedMarket.price)}</span><span class="tq">${q}</span><span class="tt">${t}</span>`;
+    list.insertBefore(row,list.firstChild);
+    if(list.children.length>40)list.removeChild(list.lastChild);
+  }
+}
+
+window.addEventListener('resize',drawChart);
+setInterval(animatePrices,900);
+
+/* ---- P2P ---- */
+function setP2PTab(mode){
+  p2pMode=mode;
+  document.getElementById('ftBuy').className='p2p-ftab'+(mode==='buy'?' active buy':' sell');
+  document.getElementById('ftSell').className='p2p-ftab'+(mode==='sell'?' active sell':' buy');
+  renderP2P();
+}
+
+function renderP2P(){
+  const coin=document.getElementById('p2pCoin').value;
+  const sellers=p2pSellers.filter(s=>s.coin===coin);
+  const list=document.getElementById('p2pList');
+  if(!sellers.length){
+    list.innerHTML=`<div style="padding:40px;text-align:center;color:#848e9c;background:#161a1e;border:1px solid #2b2f36;border-top:none;">No hay anunciantes para este par en este momento.</div>`;
+    return;
+  }
+  list.innerHTML=sellers.map((s,i)=>`
+    <div class="p2p-row" style="border-radius:${i===sellers.length-1?'0 0 6px 6px':'0'};">
+      <div class="seller-info">
+        <div class="seller-avatar" style="background:${s.avatarBg};color:${s.avatarTxt};">${s.name.substring(0,2).toUpperCase()}</div>
+        <div>
+          <div class="seller-name">${s.name} ${s.online?'<span class="online-dot"></span>':'<span style="width:7px;height:7px;border-radius:50%;background:#848e9c;display:inline-block;margin-right:4px;"></span>'}</div>
+          <div class="seller-meta">${s.trades.toLocaleString()} transacciones &bull; ${s.rating}% positivas${s.trades>1000?'<span class="seller-badge">TOP</span>':''}</div>
+        </div>
+      </div>
+      <div>
+        <div class="p2p-price">${fmtCOP(s.price)}</div>
+        <div class="p2p-price-cur">COP por ${coin}</div>
+      </div>
+      <div>
+        <div class="limit-range">${s.available.toLocaleString()} ${coin}</div>
+        <div class="limit-label">Disponible</div>
+      </div>
+      <div>
+        <div class="limit-range">$${fmtCOP(s.minLimit)} – $${fmtCOP(s.maxLimit)}</div>
+        <div class="limit-label">Rango COP</div>
+      </div>
+      <div class="payment-pills">${s.methods.map(m=>`<span class="payment-pill">${m}</span>`).join('')}</div>
+      <div style="text-align:right;">
+        <button class="waBtn" onclick="openOrder(${i},${JSON.stringify(sellers).split('').map(c=>c).join('')})" data-idx="${i}">
+          <svg class="wa-icon" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.134.562 4.133 1.541 5.866L0 24l6.284-1.508A11.934 11.934 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.8 9.8 0 01-5.031-1.383l-.361-.214-3.732.896.936-3.624-.235-.374A9.778 9.778 0 012.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z"/></svg>
+          Comprar ${coin}
+        </button>
+      </div>
+    </div>`).join('');
+
+  document.querySelectorAll('.waBtn').forEach((btn,i)=>{
+    const s=sellers[i];
+    btn.onclick=()=>openOrderDirect(s);
+  });
+}
+
+function openOrderDirect(s){
+  currentSeller=s;
+  const coin=document.getElementById('p2pCoin').value;
+  document.getElementById('modalTitle').textContent=`Comprar ${coin} — ${s.name}`;
+  document.getElementById('modalPrice').textContent=`$${fmtCOP(s.price)} COP`;
+  document.getElementById('modalAvail').textContent=`${s.available.toLocaleString()} ${coin}`;
+  document.getElementById('modalLimit').textContent=`$${fmtCOP(s.minLimit)} – $${fmtCOP(s.maxLimit)} COP`;
+  document.getElementById('modalPay').textContent=s.methods.join(', ');
+  document.getElementById('modalSeller').textContent=s.name+(s.online?' (En línea)':' (Ausente)');
+  document.getElementById('modalAmt').value='';
+  document.getElementById('orderModal').classList.add('open');
+  document.getElementById('modalWaBtn').onclick=()=>contactWhatsApp(s,coin);
+}
+
+function openOrder(i){ }
+
+function closeModal(){document.getElementById('orderModal').classList.remove('open');}
+
+function contactWhatsApp(s,coin){
+  const amt=document.getElementById('modalAmt').value;
+  const msg=`Hola ${s.name}! Vi tu anuncio en CRYPTEX P2P.\nQuiero comprar ${coin} a $${fmtCOP(s.price)} COP.\nMonto: ${amt?'$'+Number(amt).toLocaleString('es-CO')+' COP':'a negociar'}.\nPlataforma: CRYPTEX Exchange`;
+  const url=`https://wa.me/${s.waNum}?text=${encodeURIComponent(msg)}`;
+  window.open(url,'_blank');
+  closeModal();
+}
+</script>
