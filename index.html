@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>CRYPTEX Exchange</title>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -43,7 +43,7 @@ body{font-family:'IBM Plex Mono','Courier New',monospace;background:var(--bg);co
 .login-tab.active{color:var(--yellow);border-bottom-color:var(--yellow);}
 .form-group{margin-bottom:16px;}
 .form-label{font-size:11px;color:var(--muted);margin-bottom:6px;display:block;}
-.form-input{width:100%;background:var(--bg);border:1px solid var(--border);color:var(--text);padding:11px 14px;border-radius:4px;font-size:13px;outline:none;font-family:inherit;transition:border .15s;}
+.form-input{width:100%;background:var(--bg);border:1px solid var(--border);color:var(--text);padding:11px 14px;border-radius:4px;font-size:16px;outline:none;font-family:inherit;transition:border .15s;}
 .form-input:focus{border-color:var(--yellow);}
 .form-input::placeholder{color:#3d4147;}
 .login-btn{width:100%;padding:13px;background:var(--yellow);border:none;color:#000;font-weight:700;border-radius:4px;font-size:14px;cursor:pointer;font-family:inherit;margin-top:8px;letter-spacing:1px;transition:opacity .15s;}
@@ -52,6 +52,9 @@ body{font-family:'IBM Plex Mono','Courier New',monospace;background:var(--bg);co
 .demo-hint span{color:var(--yellow);}
 .login-footer{text-align:center;margin-top:20px;font-size:11px;color:var(--muted);}
 .login-footer a{color:var(--yellow);cursor:pointer;}
+input, select, textarea {
+  font-size: 16px !important;
+}
 
 /* ========== TOPNAV ========== */
 .topnav{display:flex;align-items:center;gap:0;background:var(--bg2);border-bottom:1px solid var(--border);padding:0 14px;height:48px;flex-shrink:0;overflow-x:auto;}
